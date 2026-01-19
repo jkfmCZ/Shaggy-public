@@ -1,0 +1,29 @@
+version: '3.7'
+
+services:
+  minio:
+    # Oficiální image MinIO
+    image: minio/minio
+    command: server /data --console-address ":9090"
+
+    # Přihlašovací údaje pro admina (ROOT)
+    # !! ZMĚŇ HESLO 'minio-secret-password' NA NĚCO BEZPEČNÉHO !!
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: HESLO
+
+    # Porty
+    ports:
+      # Port 9000: API - Sem bude tvůj backend posílat soubory
+      - "9000:9000"
+      # Port 9090: Konzole - Webové rozhraní pro správu
+      - "9090:9090"
+
+    # Svazky (Volumes) - Tady se budou data ukládat
+    # Tímhle zajistíš, že data (obrázky) zůstanou uložená na tvém serveru,
+    # i když kontejner restartuješ.
+    volumes:
+      - ./minio-data:/data
+
+    # Vždy se restartuje, pokud spadne, nebo po restartu serveru
+    restart: unless-stopped

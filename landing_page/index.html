@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaggy – Organize • Connect • Engage</title>
+    <meta name="google-signin-client_id" content="916959184559-73qv8mtrge44ttpqvu0v0phsfs4bsghn.apps.googleusercontent.com">
+
+  <!-- App Info -->
+  
+  <meta name="description" content="Shaggy helps you plan group activities, share photos, vote on events, and manage your crew in one place.">
+
+  <!-- OpenGraph (for link preview on Discord, Messenger...) -->
+  <meta property="og:title" content="Shaggy – Group Activity Manager">
+  <meta property="og:description" content="Plan events, vote, share photos, and keep your group organized.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/icons/og-image.png">
+  <meta property="og:url" content="http://shaggy-app.eu">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shaggy – Group Activity Manager">
+  <meta name="twitter:description" content="Plan events, vote, share photos, and keep your group organized.">
+  <meta name="twitter:image" content="/icons/og-image.png">
+
+  <!-- iOS meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Shaggy">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+</head>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: #0E0F1A;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 80px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Glow circles */
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(108,139,255,0.6), transparent 60%);
+      filter: blur(70px);
+      z-index: -1;
+    }
+
+    .hero::before {
+      top: -200px;
+      left: -200px;
+    }
+    .hero::after {
+      bottom: -200px;
+      right: -200px;
+    }
+
+    .logo-box {
+      width: 150px;
+      height: 150px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(25px);
+      border-radius: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .logo-box img {
+      width: 80%;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.3rem;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .button {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border-radius: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #6C8BFF, #5573FF);
+      box-shadow: 0 12px 28px rgba(87,111,255,0.35);
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .button-secondary {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Features */
+    .features {
+      padding: 120px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 60px;
+      font-weight: 700;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-box {
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      transition: 0.3s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .feature-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .feature-box p {
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 150px 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(110,130,255,0.2), rgba(0,0,0,0));
+    }
+
+    .cta h2 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .cta p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: auto;
+      margin-bottom: 40px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="logo-box">
+        <img src="icons\Icon-192.png" alt="Shaggy Logo">
+      </div>
+
+      <h1>Shaggy</h1>
+      <p>
+        The ultimate platform for group activities.<br>
+        Plan events, vote on them, share memories and keep your crew connected.
+      </p>
+
+      <div class="buttons">
+        <a href="#" class="button">App Store (soon)</a>
+        <a href="https://app.shaggy-app.eu" class="button button-secondary">Open Web App</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2>Everything your group needs</h2>
+
+    <div class="feature-grid">
+      <div class="feature-box">
+        <h3>🗓 Event Planning</h3>
+        <p>Create and organize events effortlessly with dates, locations, and reminders.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>📸Share Memories</h3>
+        <p>Create and Share Unforgettable Moments.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>🗳 Voting System</h3>
+        <p>Let the group decide! Vote on dates, places, and decisions instantly.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>📍 Smart Location Map</h3>
+        <p>Find the best meeting spot based on where everyone is coming from.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>🏆 Leaderboard</h3>
+        <p>Track who shows up and who ghosts. Participation has never been more fun.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>🧩 Cross-Platform</h3>
+        <p>Use Shaggy on iPhone, Android, or the web — always synced.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to get your group together?</h2>
+    <p>Start planning smarter. Create memories easier. Stay connected effortlessly.</p>
+    <a href="https://app.shaggy-app.eu" class="button">Open Web App</a>
+  </section>
+
+</body>
+</html>
